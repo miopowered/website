@@ -1,4 +1,4 @@
-FROM node:21-alpine as build
+FROM node:24.24.0-alpine as build
 
 WORKDIR /app
 COPY package.json package-lock.json .
@@ -9,7 +9,7 @@ COPY . .
 
 RUN npm run docs:build
 
-FROM nginx:alpine as runtime
+FROM nginx:1.31.11-alpine as runtime
 
 COPY ./nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/.vitepress/dist /usr/share/nginx/html
